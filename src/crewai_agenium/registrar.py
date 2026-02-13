@@ -7,7 +7,7 @@ from typing import Any, Dict, Optional
 
 import httpx
 
-DEFAULT_DNS_SERVER = "185.204.169.26"
+DEFAULT_DNS_SERVER = "dns.agenium.net"
 DEFAULT_DNS_PORT = 3000
 DEFAULT_TIMEOUT = 10.0
 
@@ -91,7 +91,7 @@ class AgeniumRegistrar:
         }
         with httpx.Client(timeout=self.timeout, verify=False) as client:
             resp = client.post(
-                f"{self.base_url}/agent/register",
+                f"{self.base_url}/agents/register",
                 json=payload,
                 headers={
                     "Content-Type": "application/json",

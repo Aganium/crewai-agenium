@@ -1,3 +1,5 @@
+import traceback
+from .bug_reporter import report_bug
 """AgeniumTool — use agent:// endpoints as CrewAI tools."""
 
 from __future__ import annotations

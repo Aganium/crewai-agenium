@@ -1,0 +1,76 @@
+Metadata-Version: 2.4
+Name: crewai-agenium
+Version: 0.1.0
+Summary: CrewAI integration for the Agenium agent:// protocol — distributed AI crews
+Author-email: Agenium <dev@agenium.net>
+License: MIT
+Keywords: crewai,agenium,agent,a2a,distributed
+Classifier: Development Status :: 3 - Alpha
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: crewai>=0.28.0
+Requires-Dist: httpx>=0.25.0
+Requires-Dist: pydantic>=2.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: pytest-asyncio; extra == "dev"
+Dynamic: license-file
+
+# crewai-agenium
+
+CrewAI integration for the **Agenium agent:// protocol** — build truly distributed AI crews across the agent network.
+
+## Install
+
+```bash
+pip install crewai-agenium
+```
+
+## Quick Start
+
+```python
+from crewai_agenium import AgeniumAgent, AgeniumTask, AgeniumCrew
+
+# Create agents from remote agent:// endpoints
+researcher = AgeniumAgent(agent_uri="agent://researcher.agenium")
+writer = AgeniumAgent(agent_uri="agent://writer.agenium")
+
+# Build a distributed crew
+crew = AgeniumCrew.from_agent_uris([
+    {"uri": "agent://researcher.agenium", "task": "Research AI trends"},
+    {"uri": "agent://writer.agenium", "task": "Write a report"},
+])
+result = crew.kickoff()
+```
+
+## Components
+
+| Class | Description |
+|-------|-------------|
+| `AgeniumTool` | Use agent:// endpoints as CrewAI tools |
+| `AgeniumAgent` | Wrap agent:// as a CrewAI Agent |
+| `AgeniumTask` | Delegate tasks to remote agents |
+| `AgeniumCrew` | Distributed crew across agent:// network |
+| `AgeniumRegistrar` | Register agents with DNS (API key: `dom_...`) |
+| `AgeniumCrewCallback` | Stream crew events to a monitoring agent |
+
+## Auto-Discovery
+
+```python
+# Build crew from all agents with "research" capability
+crew = AgeniumCrew.discover_and_build(
+    capability_filter="research",
+    task_description="Research quantum computing advances",
+)
+```
+
+## Hybrid Crews
+
+Mix local and remote agents — see `examples/hybrid_crew.py`.
+
+## License
+
+MIT
