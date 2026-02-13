@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crewai-agenium"
+version = "0.1.0"
+description = "CrewAI integration for the Agenium agent:// protocol — distributed AI crews"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Agenium", email = "dev@agenium.net"}]
+keywords = ["crewai", "agenium", "agent", "a2a", "distributed"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+    "crewai>=0.28.0",
+    "httpx>=0.25.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
